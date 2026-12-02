@@ -16,6 +16,7 @@
     group: "{{ autorestic_config_group }}"
     state: directory
     mode: "0755"
+  become: true
 
 - name: Copy autorestic config file
   ansible.builtin.copy:
