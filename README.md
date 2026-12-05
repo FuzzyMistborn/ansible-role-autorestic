@@ -29,7 +29,7 @@ Other variables that can be changed:
 ```yaml
 autorestic_config_user: root
 autorestic_config_yaml: CHANGEME  # autorestic configuration in yaml
-autorestic_config_directory: /home/{{ autorestic_config_user }}/.config/autorestic
+autorestic_config_directory: "{{ autorestic_user_directory }}/.config/autorestic"
 autorestic_config_path: "{{ autorestic_config_directory }}/.autorestic.yml"
 autorestic_config_mode: 0600
 autorestic_config_owner: "{{ autorestic_config_user }}"
@@ -45,6 +45,8 @@ See the release pages for [autorestic](https://github.com/cupcakearmy/autorestic
 ### Example for Autorestic Config File
 
 Autorestic configuration is copied to the root home directory by default. It can be changed to another user's home directory with the `autorestic_config_user` variable.
+
+To keep using an existing directory outside the account home, set `autorestic_config_directory` to that directory.
 
 Below is an example that shows all the available options.
 
